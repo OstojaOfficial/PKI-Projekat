@@ -1,5 +1,3 @@
-export type ProjectionStatus = 'rezervisano' | 'odgledano' | 'otkazano';
-
 export interface Projection {
   id: string;
   title: string;
@@ -11,21 +9,16 @@ export interface Projection {
   releaseDate: string;
   projectionTimes: string[];
   ticketPrice: number;
+  trailerUrl: string;
+  posterUrl: string;
   reviews: Review[];
-  status?: ProjectionStatus;
 }
 
 export interface Review {
-  userId: string;
+  id: string;
+  userName: string;
   rating: number;
   comment: string;
-}
-
-export interface UserProfile {
-  id: string;
-  name: string;
-  email: string;
-  address: string;
-  phone: string;
-  watchedProjections: string[];
+  createdAt: string;
+  projectionId: string;
 }

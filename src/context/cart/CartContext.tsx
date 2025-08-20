@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { type Projection } from "../../types/projection";
+import type { Projection } from "../../types/projection";
 import { CartContext } from "./CartContextValue";
 import type { CartItem } from "../../types/cart";
 
@@ -50,8 +50,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     )?.quantity || 0;
   };
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, getQuantity }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, getQuantity, clearCart }}>
       {children}
     </CartContext.Provider>
   );

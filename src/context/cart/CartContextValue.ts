@@ -1,12 +1,13 @@
 import { createContext } from "react";
-import { type Projection } from "../../types/projection";
+import type { Projection } from "../../types/projection";
 import type { CartItem } from "../../types/cart";
 
-interface CartContextType {
+export interface CartContextType {
   cart: CartItem[];
   addToCart: (projection: Projection, quantity?: number, projectionTime?: string) => void;
-  removeFromCart: (id: string) => void;
-  getQuantity: (id: string) => number;
+  removeFromCart: (id: string, projectionTime?: string) => void;
+  getQuantity: (id: string, projectionTime?: string) => number;
+  clearCart: () => void;
 }
 
-export const CartContext = createContext<CartContextType | null>(null);
+export const CartContext = createContext<CartContextType | undefined>(undefined);
